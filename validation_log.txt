@@ -1,0 +1,35 @@
+ETL VALIDATION LOG
+============================================================
+
+Data cleaning summary
+  null SUPPLIER -> 'UNKNOWN SUPPLIER' : 217
+  null ITEM TYPE -> 'UNKNOWN'         : 1
+  duplicate grain rows                : 0
+  RETAIL SALES: accounting negatives parsed=121, true nulls filled with 0=7
+  RETAIL TRANSFERS: accounting negatives parsed=1,037, true nulls filled with 0=0
+  WAREHOUSE SALES: accounting negatives parsed=764, true nulls filled with 0=0
+
+Table row counts
+  dim_date              28
+  dim_supplier         546
+  dim_item          44,764
+  fact_sales       352,419
+
+Validation checks
+  [PASS] Row reconciliation (source = fact)  source=352,419 fact=352,419
+  [PASS] No fan-out / cartesian explosion  fact rows 352,419 vs source rows 352,419
+  [PASS] Measure total preserved: retail_sales  source=2,436,215.25 fact=2,436,215.25
+  [PASS] Measure total preserved: retail_transfers  source=2,420,147.13 fact=2,420,147.13
+  [PASS] Measure total preserved: warehouse_sales  source=9,015,040.23 fact=9,015,040.23
+  [PASS] No NULL/orphan foreign key: date_key  nulls=0
+  [PASS] No NULL/orphan foreign key: supplier_key  nulls=0
+  [PASS] No NULL/orphan foreign key: item_key  nulls=0
+  [PASS] Orphan check: date_key in dim_date  
+  [PASS] Orphan check: supplier_key in dim_supplier  
+  [PASS] Orphan check: item_key in dim_item  
+  [PASS] Surrogate keys unique  
+  [PASS] SCD2: exactly one current row per item_code  items=42,689
+  [PASS] SCD2: no overlapping validity windows  
+  [PASS] Accounting negatives preserved (not nulled)  negative values in fact=1,921 (source parse=1,921)
+
+RESULT: ALL CHECKS PASSED
